@@ -1,5 +1,5 @@
-from produtos.produto import Produto
-from produtos.almoxarifado import Almoxarifado
+from produto.produto import Produto
+from produto.almoxarifado import Almoxarifado
 
 p1 = Produto()
 p1.nome = "Macarrão parafuso"
