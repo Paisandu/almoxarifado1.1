@@ -1,3 +1,9 @@
 fastapi
-uvicorn
-pydantic
+
+uvicorn[standard]
+
+httpx
+
+mysql-connector-python
+
+certifi
