@@ -1,12 +1,12 @@
-# Sistema de Controle de Estoque — Almoxarifado
+# sistema de Controle de Estoque — Almoxarifado
 
 - **Autor:** Cauã Andrade Velho
 - **Turma:** Técnico em Desenvolvimento de Sistemas (SENAI) Noturno
 
-## Sobre o Projeto
+## sobre o Projeto
 Sistema de controle de estoque em Python com uma API (FastAPI) na frente das classes: ele gerencia produtos, usuários, papéis, permissões e solicitações de compra, e responde em JSON para o front-end em Angular.
 
-## Estrutura de Pastas
+## estrutura de Pastas
 - `main.py`: liga as rotas dos três assuntos e sobe a API.
 - `api/`: `deps.py` (lê o token e entrega o usuário logado) e `erros.py` (erros 403, 404 e 422).
 - `produtos/`: classes `produto.py` e `almoxarifado.py`, mais `repositorio.py` (guarda os dados), `servico.py` (permissões e regras de entrada e saída do estoque) e `rotas.py` (endereços da API).
@@ -14,7 +14,7 @@ Sistema de controle de estoque em Python com uma API (FastAPI) na frente das cla
 - `solicitacoes/`: a classe `solicitacao.py` do pedido de compra, mais `repositorio.py`, `servico.py` e `rotas.py`.
 - `testes/`: scripts de teste das classes e o `teste_api.py`, que chama a API sem abrir o navegador.
 
-## Como subir a API
+## como subir a API
 Na pasta do projeto, instale as bibliotecas e suba o servidor:
 
 ```bash
@@ -24,7 +24,7 @@ uvicorn main:app --reload
 
 Depois abra `http://localhost:8000/docs` no navegador para ver todas as rotas.
 
-## Como rodar o teste
+## como rodar o teste
 Na pasta do projeto, rode:
 
 ```bash
