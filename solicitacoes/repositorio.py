@@ -2,7 +2,7 @@ from datetime import date
 from banco.conexao import conectar
 from solicitacoes.solicitacao import SolicitacaoCompra
 
-_COLUNAS = ("SELECT numero, unidade, solicitante, supervisor, status " "FROM solicitacoes")
+_COLUNAS = "SELECT numero, unidade, solicitante, supervisor, status " "FROM solicitacoes" 
 
 def proximo_numero():
 
@@ -26,7 +26,6 @@ def proximo_numero():
 
 def _montar(cursor, linha):
     cursor.execute("SELECT codigo, nome, quantidade FROM solicitacao_itens "
-
                    "WHERE numero = %s ORDER BY ordem", (linha["numero"],))
     itens = cursor.fetchall()
     cursor.execute("SELECT status, quem, nota FROM solicitacao_historico " 
@@ -34,14 +33,6 @@ def _montar(cursor, linha):
     historico = cursor.fetchall()
     return SolicitacaoCompra.do_banco(linha, itens, historico)
 
-def buscar(numero):
-    with conectar() as conexao:
-        with conexao.cursor(dictionary=True) as cursor:
-            cursor.execute(_COLUNAS + " WHERE numero = %s", (numero,))
-            linha = cursor.fetchone()
-            if linha is None:
-                return None
-            return _montar(cursor, linha)
 def buscar(numero):
     with conectar() as conexao:
         with conexao.cursor(dictionary=True) as cursor:
@@ -98,7 +89,7 @@ def atualizar(pedido):
         with conexao.cursor() as cursor:
             cursor.execute("UPDATE solicitacoes SET status = %s WHERE numero = %s",
                            (pedido.status, pedido.numero))
-            cursor.execute("SELECT COUNT(*) FROM solicitacao_historico " "WHERE numero = %s", (pedido.numero,))
+            cursor.execute("SELECT COUNT(*) FROM solicitacao_historico WHERE numero = %s", (pedido.numero,))
             ja_gravadas = cursor.fetchone()[0]
             _gravar_historico(cursor, pedido, ja_gravadas)
         conexao.commit()
