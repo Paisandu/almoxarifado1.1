@@ -109,3 +109,18 @@ class SolicitacaoCompra:
             "itens": self.itens,
             "historico": self.historico,
         }
+    @classmethod
+
+    def do_banco(cls, linha, itens, historico):
+
+        pedido = cls(linha["numero"], linha["unidade"],
+
+                     linha["solicitante"], linha["supervisor"])
+
+        pedido.status = linha["status"]
+
+        pedido.itens = itens
+
+        pedido.historico = historico
+
+        return pedido
