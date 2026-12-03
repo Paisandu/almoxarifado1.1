@@ -23,7 +23,7 @@ def entrada(quem, codigo, qtd):
 
 
 #registra saída no estoque conferindo permissão, produto e saldo
-def saida(quem, codigo, qtd):
+def retirada(quem, codigo, qtd):
     if not quem.pode("movimentar_estoque"):
         raise proibido("Só o almoxarifado movimenta o estoque.")
     produto = repo.buscar(codigo)
