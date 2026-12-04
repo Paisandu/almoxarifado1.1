@@ -33,3 +33,12 @@ def retirada(quem, codigo, qtd):
         raise recusado("Saldo insuficiente: há " + str(produto.quantidade) + " em estoque.")
     return produto.listar_produtos()
 
+def saida(quem, codigo, qtd):
+    if not quem.pode("movimentar_estoque"):
+        raise proibido("Só o almoxarifado movimenta o estoque.")
+    produto = repo.buscar(codigo)
+    if produto is None:
+        raise nao_encontrado("Produto não encontrado.")
+    if not produto.retirada(qtd):
+        raise recusado(f"Saldo insuficiente: há {str(produto.quantidade)} em estoque.")
+    return repo.atualizar(produto)

@@ -14,3 +14,10 @@ def almoxarifado():
 
 def buscar(codigo: str):
     return _almoxarifado.buscar(codigo)
+
+def atualizar(produto):
+    for p in _almoxarifado.produtos:
+        if p.codigo == produto.codigo:
+            p.quantidade = produto.quantidade
+            return p
+    return None
